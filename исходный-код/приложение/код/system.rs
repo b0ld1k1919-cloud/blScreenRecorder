@@ -1,6 +1,6 @@
 //! Сведения о системе: экраны, звуковые устройства, снимок экрана, выбор окна.
 use base64::Engine;
-use blsr_core::{ffmpeg, host_command, Error, Video};
+use blscreen_core::{ffmpeg, host_command, Error, Video};
 use serde::Serialize;
 use std::path::PathBuf;
 use tauri::{AppHandle, Manager};
@@ -27,6 +27,8 @@ pub struct Info {
     outputs: Vec<Device>,
     inputs: Vec<Device>,
     folder: String,
+    missing: Vec<&'static str>,
+    install_command: String,
 }
 
 #[derive(Serialize)]
@@ -69,7 +71,10 @@ pub fn info(app: &AppHandle) -> Info {
     }).collect();
     let (outputs, inputs) = devices();
     let folder = app.path().video_dir().or_else(|_| app.path().home_dir()).map(|p| p.display().to_string()).unwrap_or_else(|_| "~".into());
-    Info { wayland: is_wayland(), monitors, outputs, inputs, folder }
+    let wayland = is_wayland();
+    let missing = crate::deps::missing(wayland);
+    let install_command = crate::deps::command_line(&missing);
+    Info { wayland, monitors, outputs, inputs, folder, missing, install_command }
 }
 
 /// Один кадр в JPEG для предпросмотра и выбора области.
@@ -87,6 +92,28 @@ pub fn screenshot(video: Video, width: u32) -> Result<String, Error> {
         return Err(Error::new("preview", String::from_utf8_lossy(&out.stderr)));
     }
     Ok(format!("data:image/jpeg;base64,{}", base64::engine::general_purpose::STANDARD.encode(out.stdout)))
+}
+
+/// Кодировщики видеокарты, которые действительно запускаются на этом компьютере.
+pub fn hardware_encoders() -> Vec<&'static str> {
+    let works = |before: &[&str], after: &[&str]| {
+        ffmpeg()
+            .args(["-hide_banner", "-loglevel", "quiet", "-nostdin"])
+            .args(before)
+            .args(["-f", "lavfi", "-i", "color=size=640x360:rate=30", "-frames:v", "5"])
+            .args(after)
+            .args(["-f", "null", "-"])
+            .status()
+            .is_ok_and(|s| s.success())
+    };
+    let mut found = Vec::new();
+    if works(&["-vaapi_device", "/dev/dri/renderD128"], &["-vf", "format=nv12,hwupload", "-c:v", "h264_vaapi"]) {
+        found.push("H.264 VAAPI");
+    }
+    if works(&[], &["-pix_fmt", "yuv420p", "-c:v", "h264_nvenc"]) {
+        found.push("H.264 NVENC");
+    }
+    found
 }
 
 fn xwininfo(args: &[&str]) -> Result<String, Error> {

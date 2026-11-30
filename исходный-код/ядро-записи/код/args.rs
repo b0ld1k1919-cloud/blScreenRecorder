@@ -94,7 +94,8 @@ pub fn build_args(s: &Settings, video: &Video, output: &str) -> Result<Vec<Strin
         push(&mut a, &["-vaapi_device", "/dev/dri/renderD128"]);
     }
     let fps = s.fps.to_string();
-    push(&mut a, &["-thread_queue_size", "512"]);
+    // Очередь короткая: несжатые кадры по 5 МБ иначе копятся в памяти и тормозят компьютер.
+    push(&mut a, &["-thread_queue_size", "32"]);
     match video {
         Video::X11 { display, x, y, width, height } => {
             push(&mut a, &["-f", "x11grab", "-framerate", &fps, "-draw_mouse", if s.cursor { "1" } else { "0" }]);

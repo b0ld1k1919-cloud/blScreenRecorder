@@ -1,4 +1,4 @@
-use blsr_core::*;
+use blscreen_core::*;
 use std::path::Path;
 use std::thread::sleep;
 use std::time::Duration;
@@ -34,7 +34,7 @@ fn wrong_input_is_rejected() {
 
 #[test]
 fn file_name_is_safe_and_free() {
-    let dir = std::env::temp_dir().join(format!("blsr-name-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("blscreen-name-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let s = Settings { name: "../../x".into(), folder: dir.to_string_lossy().into(), ..Default::default() };
     let first = output_path(&s, Path::new("/home/u"), "").unwrap();
@@ -48,7 +48,7 @@ fn file_name_is_safe_and_free() {
 #[test]
 #[ignore]
 fn real_recording_with_pause() {
-    let dir = std::env::temp_dir().join(format!("blsr-real-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("blscreen-real-{}", std::process::id()));
     for (container, vcodec, acodec) in [("MP4", "H.264", "AAC"), ("WebM", "VP9", "Opus"), ("MKV", "AV1", "FLAC"), ("MOV", "H.265", "MP3")] {
         let s = Settings { container: container.into(), vcodec: vcodec.into(), acodec: acodec.into(), folder: dir.to_string_lossy().into(), ..Default::default() };
         let out = output_path(&s, Path::new("/"), "").unwrap();

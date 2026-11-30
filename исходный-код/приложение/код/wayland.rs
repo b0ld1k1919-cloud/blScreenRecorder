@@ -1,7 +1,7 @@
 //! Захват экрана на Wayland: системный портал даёт поток PipeWire, кадры уходят в FFmpeg.
 use ashpd::desktop::screencast::{CursorMode, Screencast, SelectSourcesOptions, SourceType};
 use ashpd::desktop::PersistMode;
-use blsr_core::{Error, FrameSink};
+use blscreen_core::{Error, FrameSink};
 use pipewire as pw;
 use pw::spa;
 use spa::param::video::{VideoFormat, VideoInfoRaw};
@@ -126,7 +126,7 @@ fn pipewire_loop(fd: OwnedFd, node: u32, frame: Arc<Mutex<Frame>>, quit: pw::cha
     let handle = mainloop.clone();
     let _quit = quit.attach(mainloop.loop_(), move |_| handle.quit());
 
-    let stream = pw::stream::StreamBox::new(&core, "blScreenRecorder", pw::properties::properties! {
+    let stream = pw::stream::StreamBox::new(&core, "blScreen", pw::properties::properties! {
         *pw::keys::MEDIA_TYPE => "Video",
         *pw::keys::MEDIA_CATEGORY => "Capture",
         *pw::keys::MEDIA_ROLE => "Screen",

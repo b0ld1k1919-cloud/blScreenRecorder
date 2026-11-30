@@ -61,7 +61,7 @@ impl Session {
         let folder = output.parent().ok_or_else(|| Error::new("bad_folder", output.display()))?;
         fs::create_dir_all(folder).map_err(|e| Error::new("bad_folder", e))?;
         let unique = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_nanos();
-        let parts_dir = folder.join(format!(".blsr-{unique}"));
+        let parts_dir = folder.join(format!(".blscreen-{unique}"));
         fs::create_dir(&parts_dir).map_err(|e| Error::new("bad_folder", e))?;
         let mut session = Self {
             settings, video, output, parts_dir,

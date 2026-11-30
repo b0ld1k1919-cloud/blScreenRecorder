@@ -1,8 +1,10 @@
-// blScreenRecorder: окно приложения и команды, которые вызывает интерфейс.
+// blScreen: окно приложения и команды, которые вызывает интерфейс.
+mod deps;
+mod menu;
 mod system;
 mod wayland;
 
-use blsr_core::{output_path, Error, Session, Settings, Stats, Video};
+use blscreen_core::{output_path, Error, Session, Settings, Stats, Video};
 use serde::{Deserialize, Serialize};
 use std::sync::Mutex;
 use tauri::{AppHandle, Emitter, Manager, State, WebviewUrl, WebviewWindowBuilder, WindowEvent};
@@ -58,9 +60,22 @@ fn system_info(app: AppHandle) -> system::Info {
     system::info(&app)
 }
 
+#[tauri::command(async)]
+fn hardware_encoders() -> Vec<&'static str> {
+    system::hardware_encoders()
+}
+
+#[tauri::command(async)]
+fn install_missing() -> Result<(), Failure> {
+    Ok(deps::install(system::is_wayland())?)
+}
+
 #[tauri::command]
 fn load_state(app: AppHandle) -> String {
-    system::state_file(&app).and_then(|p| std::fs::read_to_string(p).ok()).unwrap_or_default()
+    let Some(path) = system::state_file(&app) else { return String::new() };
+    // Папка настроек версии, которая называлась blScreenRecorder.
+    let old = app.path().config_dir().ok().map(|d| d.join("io.github.b0ld1k1919.blscreenrecorder/state.json"));
+    std::fs::read_to_string(path).ok().or_else(|| old.and_then(|p| std::fs::read_to_string(p).ok())).unwrap_or_default()
 }
 
 #[tauri::command]
@@ -95,7 +110,7 @@ fn open_area(app: AppHandle, x: i32, y: i32, width: u32, height: u32) -> Result<
     }
     let url = format!("area.html#{x},{y},{width},{height}");
     let window = WebviewWindowBuilder::new(&app, "area", WebviewUrl::App(url.into()))
-        .title("blScreenRecorder")
+        .title("blScreen")
         .decorations(false)
         .always_on_top(true)
         .visible(false)
@@ -231,9 +246,12 @@ fn set_hotkeys(app: AppHandle, enabled: bool) -> Result<(), Failure> {
 
 fn main() {
     // WebKitGTK на части видеокарт (NVIDIA) с DMA-BUF показывает пустое окно.
-    if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
+    // На остальных картах ускорение остаётся включённым.
+    let nvidia = std::path::Path::new("/proc/driver/nvidia/version").exists();
+    if nvidia && std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
         std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
     }
+    menu::register();
     tauri::Builder::default()
         .manage(App::default())
         .plugin(tauri_plugin_dialog::init())
@@ -246,7 +264,7 @@ fn main() {
             })
             .build())
         .invoke_handler(tauri::generate_handler![
-            system_info, load_state, save_state, preview, pick_window, open_area, area_done,
+            system_info, hardware_encoders, install_missing, load_state, save_state, preview, pick_window, open_area, area_done,
             choose_folder, start, pause, resume, stats, stop, discard, set_hotkeys
         ])
         .on_window_event(|window, event| {
@@ -254,12 +272,12 @@ fn main() {
             if window.label() == "main" && matches!(event, WindowEvent::CloseRequested { .. }) {
                 if let (Some(session), _) = take(&window.state::<App>()) {
                     if let Err(e) = session.stop() {
-                        eprintln!("blScreenRecorder: {e}");
+                        eprintln!("blScreen: {e}");
                     }
                 }
                 window.app_handle().exit(0);
             }
         })
         .run(tauri::generate_context!())
-        .expect("не удалось запустить blScreenRecorder");
+        .expect("не удалось запустить blScreen");
 }

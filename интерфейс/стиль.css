@@ -1,6 +1,6 @@
-@font-face{font-family:"Manrope";src:url("шрифты/Manrope/Manrope-Variable.ttf");font-weight:200 800;font-display:block}
-@font-face{font-family:"Inter";src:url("шрифты/Inter/Inter-Variable.ttf");font-weight:100 900;font-display:block}
-@font-face{font-family:"Onest";src:url("шрифты/Onest/Onest-Variable.ttf");font-weight:100 900;font-display:block}
+@font-face{font-family:"Manrope";src:url("шрифты/манроп/Manrope-Variable.ttf");font-weight:200 800;font-display:block}
+@font-face{font-family:"Inter";src:url("шрифты/интер/Inter-Variable.ttf");font-weight:100 900;font-display:block}
+@font-face{font-family:"Onest";src:url("шрифты/онест/Onest-Variable.ttf");font-weight:100 900;font-display:block}
 :root{color-scheme:dark;--page:#090909;--panel:#111;--control:#171717;--selected:#242424;--border:#2e2e2e;--hl:rgba(212,212,212,.58);--text:#f5f5f5;--label:#fff;--muted:#a3a3a3;--glow:0 0 16px rgba(255,255,255,.14),0 5px 15px rgba(255,255,255,.10);--hover-glow:0 0 10px rgba(255,255,255,.10);--focus-glow:0 0 26px rgba(255,255,255,.30);--ease:cubic-bezier(.2,.8,.2,1);--rec:#e54654;--ok:#3ecf8e;--icon-filter:invert(1)}
 html[data-theme=light]{color-scheme:light;--page:#f4f4f4;--panel:#fff;--control:#f0f0f0;--selected:#e7e7e7;--border:#d5d5d5;--hl:rgba(89,89,89,.6);--text:#171717;--label:#000;--muted:#666;--glow:0 0 20px rgba(0,0,0,.2);--hover-glow:0 0 10px rgba(0,0,0,.12);--focus-glow:0 0 26px rgba(0,0,0,.3);--icon-filter:none}
 *{box-sizing:border-box;margin:0;padding:0;font-synthesis:none}
@@ -136,3 +136,6 @@ button.surface .chev{transition:transform .28s var(--ease)}button.surface[aria-e
 .area .shade{position:fixed;inset:0;background:rgba(0,0,0,.45)}
 .area .box-sel{position:fixed;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.45);display:none}
 .area .tip{position:fixed;left:16px;top:16px;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border:1px solid var(--border);border-radius:12px;background:var(--panel);cursor:default}
+/* во время записи окно не тратит процессор на анимации */
+body.recording *,body.recording *::before{transition:none!important;animation:none!important}
+.logo img{width:100%;height:100%;border-radius:7px;display:block}

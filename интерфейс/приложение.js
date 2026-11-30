@@ -19,7 +19,7 @@ const T = {
  crfHint:['Меньше значение - выше качество и больше файл.','Lower value means better quality and a larger file.'],
  delTitle:['Удалить запись?','Discard recording?'], delAsk:['Запись будет удалена без возможности восстановления.','The recording will be permanently deleted.'], delYes:['Удалить запись','Discard recording'],
  myProfiles:['Мои профили','My profiles'], presets:['Готовые профили','Preset profiles'], create:['Создать из текущих настроек','Create from current settings'], activate:['Включить','Activate'], active:['Активен','Active'], newProfile:['Новый профиль','New profile'], editProfile:['Название профиля','Profile name'], profName:['Название','Name'], apply:['Сохранить','Save'], saveAsk:['Сохранить изменения?','Save changes?'], revert:['Отмена','Cancel'], delProf:['Удалить профиль?','Delete profile?'], delProfAsk:['Профиль будет удалён без возможности восстановления.','The profile will be permanently deleted.'], delProfYes:['Удалить профиль','Delete profile'], emptyProf:['Своих профилей пока нет.','You have no profiles yet.'],
- pYoutube:['YouTube 1080p','YouTube 1080p'], dYoutube:['Чёткая картинка 60 FPS для загрузки на видеохостинг.','Sharp 60 FPS video for uploading.'],
+ pYoutube:['YouTube 1080p','YouTube 1080p'], dYoutube:['Чёткая картинка для загрузки на видеохостинг.','Sharp video for uploading.'],
  pGames:['Игры','Games'], dGames:['Плавная запись с минимальной нагрузкой на процессор.','Smooth capture with low CPU load.'],
  pLesson:['Урок и презентация','Lesson and slides'], dLesson:['Голос с микрофона и разборчивый текст на экране.','Microphone voice and readable on-screen text.'],
  pSmall:['Маленький файл','Small file'], dSmall:['Удобно отправить в мессенджере.','Easy to send in a messenger.'],
@@ -27,6 +27,8 @@ const T = {
  pWeb:['Для веба','For the web'], dWeb:['Открытые форматы WebM, VP9 и Opus.','Open formats WebM, VP9 and Opus.'],
  /* сообщения */
  saved:['Запись сохранена','Recording saved'], copied:['Скопировано','Copied'], profDone:['Профиль сохранён','Profile saved'], profDel:['Профиль удалён','Profile deleted'], profOn:['Профиль включён','Profile activated'], emptyName:['Введите название профиля','Enter a profile name'], dirtyFirst:['Сначала сохраните или отмените изменения','Save or cancel your changes first'], noWindow:['Сначала выберите окно','Pick a window first'], noArea:['Сначала выделите область','Select an area first'], clickWin:['Щёлкните по нужному окну','Click the window you need'],
+ depsTitle:['Не хватает программ','Missing programs'], depsText:['Без них запись не будет работать полностью. Система сама спросит пароль администратора.','Recording will not fully work without them. The system will ask for the administrator password.'], depsInstall:['Установить','Install'], depsBusy:['Идёт установка. Не закрывайте приложение.','Installing. Do not close the app.'], depsDone:['Программы установлены','Programs installed'],
+ e_no_manager:['Не найден менеджер пакетов. Установите программы вручную.','No package manager found. Install the programs manually.'], e_no_pkexec:['Нет системного окна пароля (pkexec). Выполните команду в терминале.','No password prompt (pkexec). Run the command in a terminal.'], e_not_allowed:['Пароль не введён или доступ запрещён.','No password entered or access denied.'], e_install_failed:['Установка не удалась.','Installation failed.'],
  errTitle:['Не получилось','Something went wrong'], e_incompatible:['Контейнер не поддерживает выбранные кодеки.','The container does not support these codecs.'], e_no_ffmpeg:['Не найден FFmpeg.','FFmpeg was not found.'], e_ffmpeg_failed:['FFmpeg не смог начать запись. Проверьте кодек и звуковые устройства.','FFmpeg could not start. Check the codec and audio devices.'], e_bad_folder:['Нет доступа к папке сохранения.','The output folder is not accessible.'], e_area_small:['Область слишком мала.','The area is too small.'], e_empty:['Запись пустая, файл не создан.','Nothing was recorded, no file created.'], e_join_failed:['Не удалось собрать файл. Части записи остались на диске.','Could not assemble the file. The parts are kept on disk.'], e_portal:['Система не дала доступ к экрану.','The system did not grant screen access.'], e_no_xwininfo:['Для выбора окна нужна программа xwininfo (пакет x11-utils).','Picking a window needs xwininfo (package x11-utils).'], e_pick_failed:['Не удалось определить окно.','Could not read the window.'], e_preview:['Предпросмотр недоступен.','Preview unavailable.'], e_hotkeys:['Горячие клавиши заняты другой программой.','Hotkeys are taken by another program.'], e_failed:['Запись прервалась.','Recording was interrupted.'], e_other:['Произошла ошибка.','An error occurred.']
 };
 
@@ -37,15 +39,16 @@ const pick = o => Object.fromEntries(KEYS.map(k => [k, o[k]]));
 const base = pick(S);
 const preset = (id, key, icon, o) => ({ id, key, icon, desc:'d' + key.slice(1), data:{ ...base, ...o } });
 const PRESETS = [
- preset('youtube','pYoutube','clapperboard',{ fps:60, preset:'veryfast', crf:20 }),
- preset('games','pGames','gamepad-2',{ fps:60, preset:'ultrafast', crf:21 }),
- preset('lesson','pLesson','presentation',{ mic:true, preset:'medium', crf:24 }),
- preset('small','pSmall','archive',{ fps:25, scale:50, preset:'slow', crf:32, bitrate:128 }),
- preset('edit','pEdit','hard-drive',{ fps:60, container:'MKV', crf:12, acodec:'FLAC' }),
- preset('web','pWeb','share-2',{ container:'WebM', vcodec:'VP9', preset:'medium', crf:31, acodec:'Opus' })
+ preset('youtube','pYoutube','clapperboard',{ crf:21 }),
+ preset('games','pGames','gamepad-2',{ preset:'ultrafast', crf:23 }),
+ preset('lesson','pLesson','presentation',{ mic:true, preset:'veryfast', crf:24 }),
+ preset('small','pSmall','archive',{ fps:25, scale:50, preset:'veryfast', crf:30, bitrate:128 }),
+ preset('edit','pEdit','hard-drive',{ container:'MKV', crf:16, acodec:'FLAC' }),
+ preset('web','pWeb','share-2',{ container:'WebM', vcodec:'VP9', preset:'ultrafast', crf:31, acodec:'Opus' })
 ];
 let mine = [], activeId = 'youtube', nextId = 1;
-let info = { wayland:false, monitors:[], outputs:[], inputs:[], folder:'~' };
+let info = { hardware:[], wayland:false, monitors:[], outputs:[], inputs:[], folder:'~' };
+let installing = false;
 let area = null, picked = null, state = 'idle', busy = false, editing = null, lastFile = '';
 
 const OPT = {
@@ -55,7 +58,7 @@ const OPT = {
  sysDev: () => info.outputs.map(d => [d.id, d.label]),
  micDev: () => info.inputs.map(d => [d.id, d.label]),
  container: () => ['MP4','MKV','WebM','MOV'].map(v => [v, v]),
- vcodec: () => ['H.264','H.265','VP9','AV1','H.264 VAAPI','H.264 NVENC'].map(v => [v, v]),
+ vcodec: () => ['H.264','H.265','VP9','AV1', ...info.hardware].map(v => [v, v]),
  preset: () => ['ultrafast','superfast','veryfast','medium','slow'].map(v => [v, v]),
  acodec: () => ['AAC','Opus','Vorbis','MP3','FLAC'].map(v => [v, v]),
  bitrate: () => [128,192,320].map(v => [v, v + ' kbit/s'])
@@ -81,7 +84,7 @@ const dirty = () => !!current() && KEYS.some(k => String(current().data[k]) !== 
 
 /* ---------- каркас ---------- */
 document.body.innerHTML = `
-<header class="topbar"><div class="brand"><span class="logo">${ic('video')}</span><span>blScreenRecorder</span></div>
+<header class="topbar"><div class="brand"><span class="logo"><img src="значки/приложение.webp" alt=""></span><span>blScreen</span></div>
  <button type="button" tabindex="-1" class="btn" data-select="lang" aria-expanded="false">${ic('languages')}<span data-value="lang">RU</span>${ic('chevron-down','chev')}</button>
  ${sq('integrations','plug','Интеграции')}${sq('settings','settings','Настройки')}</header>
 <main class="console">
@@ -227,7 +230,7 @@ const startRec = () => guard(async () => {
  lastFile = ''; state = 'rec';
 });
 const stopRec = () => guard(async () => {
- try { lastFile = await invoke('stop'); toast('saved'); } finally { state = 'idle'; }
+ try { lastFile = await invoke('stop'); toast('saved'); } finally { state = 'idle'; refreshPreview(); }
 });
 const togglePause = () => guard(async () => {
  if (state === 'rec') { await invoke('pause'); state = 'paused'; }
@@ -240,8 +243,9 @@ setInterval(async () => {
  showStats(s);
  // FFmpeg завершился сам: сохраняем то, что успели записать.
  if (s.failed && !s.paused) { await stopRec(); fail({ code:'failed' }); }
-}, 500);
-setInterval(() => { if (state === 'idle') refreshPreview(); }, 3000);
+}, 1000);
+let lastShot = 0;
+addEventListener('focus', () => { if (state === 'idle' && Date.now() - lastShot > 5000) { lastShot = Date.now(); refreshPreview(); } });
 
 /* ---------- профили ---------- */
 function use(id) { activeId = id; Object.assign(S, current().data); lastFile = ''; renderConfig(); renderProfiles(); persist(); refreshPreview(); }
@@ -249,11 +253,27 @@ function nameDialog(key, icon, value) {
  dialog(key, icon, `<div class="field"><label class="label" for="prof-name">${tr('profName')}</label><div class="surface"><input id="prof-name" maxlength="40" autocomplete="off" spellcheck="false" value="${esc(value)}"></div></div><div class="row end">${btn('saveName','apply','save')}</div>`);
 }
 
+/* ---------- недостающие программы ---------- */
+function depsDialog() {
+ dialog('depsTitle', 'settings', `${hint('depsText')}<div class="stat"><b data-copyable>${esc(info.missing.join(', '))}</b></div>${info.install_command ? `<pre class="error-text" data-copyable>${esc(info.install_command)}</pre>` : ''}<div class="row end">${btn('install','depsInstall','check')}</div>`);
+}
+async function install() {
+ if (installing) return;
+ installing = true; dialog('depsTitle', 'settings', hint('depsBusy'));
+ try {
+  await invoke('install_missing');
+  info = await invoke('system_info');
+  closeDialog(); renderConfig(); sync(); refreshPreview();
+  if (info.missing.length) depsDialog(); else toast('depsDone');
+ } catch (e) { fail(e); }
+ installing = false;
+}
+
 /* ---------- действия ---------- */
 const acts = {
  settings: () => dialog('settingsT', 'settings'),
  integrations: () => dialog('integrations', 'plug'),
- close: closeDialog, closepop: closePop,
+ close: closeDialog, closepop: closePop, install,
  source: b => { S.source = b.dataset.arg; lastFile = ''; persist(); refreshPreview(); },
  pickArea: async () => { const m = monitor(); await invoke('open_area', { x:m.x, y:m.y, width:m.width, height:m.height }).catch(fail); },
  pickWin: () => guard(async () => { toast('clickWin'); picked = await invoke('pick_window'); refreshPreview(); }),
@@ -288,7 +308,7 @@ function setLang(lang) {
  document.documentElement.lang = lang;
  localStorage.setItem('lang', lang);
  $('[data-value=lang]').textContent = lang.toUpperCase();
- document.title = `${lang === 'en' ? 'Recording' : 'Запись'} / blScreenRecorder`;
+ document.title = `${lang === 'en' ? 'Recording' : 'Запись'} / blScreen`;
 }
 const NUMERIC = ['monitor','fps','scale','bitrate'];
 document.addEventListener('click', e => {
@@ -343,14 +363,21 @@ document.addEventListener('contextmenu', e => { if (!e.target.closest('input,[da
  mine = Array.isArray(data.mine) ? data.mine.filter(valid).map(p => ({ ...p, data:pick({ ...base, ...p.data }) })) : [];
  nextId = Number(data.nextId) || mine.length + 1;
  activeId = data.activeId; if (!current()) activeId = PRESETS[0].id;
- if (!data.settings) Object.assign(S, current().data);
+ // Активный профиль задаёт настройки: старые значения готовых профилей не остаются.
+ Object.assign(S, current().data);
  if (!S.folder) S.folder = info.folder;
  if (!info.monitors[S.monitor]) S.monitor = 0;
  if (!info.outputs.some(d => d.id === S.sysDev)) S.sysDev = '@DEFAULT_MONITOR@';
  if (!info.inputs.some(d => d.id === S.micDev)) S.micDev = 'default';
  if (Array.isArray(data.area) && data.area.length === 4) area = data.area.map(Number);
- setLang(data.lang === 'en' ? 'en' : 'ru');
+ // Первый запуск: язык берётся из системы.
+ setLang(['ru','en'].includes(data.lang) ? data.lang : /^(ru|uk|be|kk)/.test(navigator.language) ? 'ru' : 'en');
  renderConfig(); renderProfiles(); sync(); refreshPreview(); hotkeys();
+ invoke('hardware_encoders').then(list => {
+  info.hardware = list;
+  if (S.vcodec.includes(' ') && !list.includes(S.vcodec)) { S.vcodec = 'H.264'; renderConfig(); sync(); }
+ });
+ if (info.missing.length) depsDialog();
  await listen('area', e => { if (e.payload) { area = e.payload; persist(); sync(); refreshPreview(); } });
  await listen('hotkey', e => {
   if (e.payload === 'stop') { if (state !== 'idle') stopRec(); }

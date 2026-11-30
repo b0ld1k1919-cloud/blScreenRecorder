@@ -1,4 +1,4 @@
-//! Ядро записи blScreenRecorder: управляет процессом FFmpeg.
+//! Ядро записи blScreen: управляет процессом FFmpeg.
 //! Пауза устроена как у частей фильма: каждая часть пишется отдельно, в конце части склеиваются без перекодирования.
 mod args;
 mod session;
@@ -38,7 +38,7 @@ pub fn host_command(program: impl AsRef<std::ffi::OsStr>) -> std::process::Comma
     command
 }
 
-/// FFmpeg из системы или тот, что указан в переменной BLSR_FFMPEG.
+/// FFmpeg из системы или тот, что указан в переменной BLSCREEN_FFMPEG.
 pub fn ffmpeg() -> std::process::Command {
-    host_command(std::env::var_os("BLSR_FFMPEG").unwrap_or_else(|| "ffmpeg".into()))
+    host_command(std::env::var_os("BLSCREEN_FFMPEG").unwrap_or_else(|| "ffmpeg".into()))
 }

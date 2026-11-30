@@ -1,4 +1,6 @@
-# blScreenRecorder
+# blScreen
+
+<img src="ресурсы/значок.png" width="128" alt="Значок blScreen">
 
 Запись экрана и звука в Linux. Интерфейс на HTML, CSS и JavaScript, программная часть на Rust, кодирование выполняет FFmpeg.
 
@@ -32,30 +34,61 @@
 ## Структура
 
 ```
-исходный_код/
-  ядро_записи/     запуск FFmpeg, пауза, склейка частей, проверки
+исходный-код/
+  ядро-записи/     запуск FFmpeg, пауза, склейка частей, проверки
   приложение/      окно Tauri, команды, захват Wayland
 интерфейс/         страницы, стили, скрипты, шрифты, значки
-ресурсы/           значок приложения
-готовое_приложение/ сюда собирается AppImage
+ресурсы/           исходный значок приложения
+готовое-приложение/ сюда собирается AppImage
 сборка.sh          сборка AppImage
 ```
 
-## Запуск готового приложения
+## Скачать и установить
 
-Файл лежит в папке [готовое_приложение](готовое_приложение).
+Все файлы лежат в папке [готовое-приложение](готовое-приложение). Выберите свой дистрибутив.
+
+| Дистрибутив | Файл |
+|---|---|
+| Debian, Ubuntu, Mint, Pop!_OS | `blScreen_1.0.0_amd64.deb` |
+| Fedora, openSUSE | `blScreen-1.0.0-1.x86_64.rpm` |
+| Arch, Manjaro и остальные | `blScreen_1.0.0_amd64.AppImage` |
+
+Debian и Ubuntu (нужные программы установятся сами):
 
 ```bash
-chmod +x готовое_приложение/blScreenRecorder_1.0.0_amd64.AppImage
+sudo apt install ./blScreen_1.0.0_amd64.deb
+```
+
+Fedora:
+
+```bash
+sudo dnf install ./blScreen-1.0.0-1.x86_64.rpm
+```
+
+AppImage без установки:
+
+```bash
+chmod +x blScreen_1.0.0_amd64.AppImage
 ```
 
 ```bash
-./готовое_приложение/blScreenRecorder_1.0.0_amd64.AppImage
+./blScreen_1.0.0_amd64.AppImage
 ```
 
-Образ собран на Debian 13, поэтому на более старых дистрибутивах он может не запуститься: тогда соберите из исходников. Если не хватает FUSE, добавьте параметр `--appimage-extract-and-run`. FFmpeg в образ не входит, он берётся из системы.
+- Нужен 64-битный компьютер (x86_64) и свежая система: пакеты собраны на Debian 13, на старых они могут не запуститься.
+- Если AppImage пишет про FUSE, добавьте параметр `--appimage-extract-and-run`.
+- Пакеты `.deb` и `.rpm` пока не проверены установкой.
+- В Fedora обычный FFmpeg не содержит кодировщик H.264 (`libx264`): подключите RPM Fusion или выберите VP9.
+- Приложение появляется в меню, раздел «Мультимедиа».
+- Язык интерфейса при первом запуске берётся из системы, переключается в шапке.
+
+## In English
+
+blScreen is a free screen and audio recorder for Linux (X11, Wayland), written in Rust with Tauri and FFmpeg. Download the `.deb`, `.rpm` or `.AppImage` from the [готовое-приложение](готовое-приложение) folder. The interface is available in English and Russian. License: GPL v3.
 
 ## Что нужно для работы
+
+При запуске приложение само проверяет, каких программ не хватает, и предлагает установить их кнопкой. Пароль спрашивает системное окно `pkexec`, приложение его не видит. Поддерживаются apt, dnf, pacman и zypper; проверка на настоящей установке не проводилась.
 
 - FFmpeg с поддержкой `x11grab` и `pulse`.
 - `pactl` для списка звуковых устройств (пакет `pulseaudio-utils`).
@@ -73,7 +106,7 @@ sudo apt install build-essential pkg-config libwebkit2gtk-4.1-dev libpipewire-0.
 Нужен Rust (https://rustup.rs). Запуск:
 
 ```bash
-cargo run --release -p blscreenrecorder
+cargo run --release -p blscreen
 ```
 
 Сборка AppImage:
@@ -95,7 +128,7 @@ cargo test
 Проверка настоящей записи экрана (нужна сессия X11):
 
 ```bash
-cargo test -p blsr-core -- --include-ignored --test-threads=1
+cargo test -p blscreen-core -- --include-ignored --test-threads=1
 ```
 
 ## Ограничения
@@ -106,9 +139,10 @@ cargo test -p blsr-core -- --include-ignored --test-threads=1
 - На Wayland горячие клавиши могут не работать.
 - Запись окна берёт прямоугольник, который окно занимает на экране. Если окно перекрыть или передвинуть, в записи будет то, что оказалось в этом месте.
 - Окна «Интеграции» и «Настройки» пока пустые.
+- Видеокарты без NVENC (например GeForce GT 1030) кодируют видео процессором. Для игр на слабом компьютере берите профиль «Игры» и 30 кадров.
 
 ## Лицензия и благодарности
 
 GNU General Public License v3.0 или новее, см. [LICENSE](LICENSE).
 
-Идея и набор функций вдохновлены [SimpleScreenRecorder](https://github.com/MaartenBaert/ssr), автор Maarten Baert. blScreenRecorder написан с нуля, код SimpleScreenRecorder в нём не используется. Проекты не связаны между собой.
+Идея и набор функций вдохновлены [SimpleScreenRecorder](https://github.com/MaartenBaert/ssr), автор Maarten Baert. blScreen написан с нуля, код SimpleScreenRecorder в нём не используется. Проекты не связаны между собой.

@@ -234,12 +234,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "blscreenrecorder"
+name = "blscreen"
 version = "1.0.0"
 dependencies = [
  "ashpd",
  "base64 0.22.1",
- "blsr-core",
+ "blscreen-core",
  "libc",
  "pipewire",
  "serde",
@@ -251,7 +251,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "blsr-core"
+name = "blscreen-core"
 version = "1.0.0"
 dependencies = [
  "libc",
