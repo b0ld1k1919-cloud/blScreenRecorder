@@ -33,79 +33,33 @@
 
 ## Скачать и установить
 
-Найдите свою систему, скопируйте одну строку в терминал и введите пароль. Приложение, нужные программы и библиотеки скачаются сами.
+Выберите один формат, скопируйте строку в терминал и введите пароль.
 
-### Debian 13+, Ubuntu 24.04+, Linux Mint 22+, Pop!_OS 24.04+, Zorin OS 18+, elementary OS 8+, Kali, MX Linux 25+
+### Установка форматом .deb
+
+Debian, Ubuntu, Linux Mint, Pop!_OS.
 
 ```bash
 sudo apt update && sudo apt install -y curl && cd /tmp && curl -fLO "https://github.com/b0ld1k1919-cloud/blScreenRecorder/raw/main/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5/blScreen_1.0.0_amd64.deb" && sudo apt install -y ./blScreen_1.0.0_amd64.deb
 ```
 
-### Fedora 40+, Nobara, Ultramarine
+### Установка форматом .rpm
+
+Fedora.
 
 ```bash
 sudo dnf install -y webkit2gtk4.1 gtk3 pipewire-libs ffmpeg-free pulseaudio-utils xwininfo "https://github.com/b0ld1k1919-cloud/blScreenRecorder/raw/main/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5/blScreen-1.0.0-1.x86_64.rpm"
 ```
 
-### openSUSE Tumbleweed, Leap 16
+### Установка форматом AppImage
 
-```bash
-sudo zypper install -y curl ffmpeg pulseaudio-utils xwininfo libwebkit2gtk-4_1-0 libpipewire-0_3-0 && cd /tmp && curl -fLO "https://github.com/b0ld1k1919-cloud/blScreenRecorder/raw/main/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5/blScreen-1.0.0-1.x86_64.rpm" && sudo zypper install -y --allow-unsigned-rpm ./blScreen-1.0.0-1.x86_64.rpm
-```
-
-### Arch Linux, Manjaro, EndeavourOS, CachyOS, Garuda
-
-```bash
-sudo pacman -Syu --needed --noconfirm curl ffmpeg libpulse libpipewire xorg-xwininfo fuse2 && mkdir -p ~/Applications && cd ~/Applications && curl -fLO "https://github.com/b0ld1k1919-cloud/blScreenRecorder/raw/main/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5/blScreen_1.0.0_amd64.AppImage" && chmod +x blScreen_1.0.0_amd64.AppImage && ./blScreen_1.0.0_amd64.AppImage
-```
-
-### RHEL 10, AlmaLinux 10, Rocky Linux 10
-
-```bash
-sudo dnf install -y epel-release && sudo dnf install -y curl ffmpeg-free pulseaudio-utils xwininfo fuse-libs && mkdir -p ~/Applications && cd ~/Applications && curl -fLO "https://github.com/b0ld1k1919-cloud/blScreenRecorder/raw/main/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5/blScreen_1.0.0_amd64.AppImage" && chmod +x blScreen_1.0.0_amd64.AppImage && ./blScreen_1.0.0_amd64.AppImage
-```
-
-### Void Linux (glibc)
-
-```bash
-sudo xbps-install -Sy curl ffmpeg pulseaudio-utils xwininfo fuse && mkdir -p ~/Applications && cd ~/Applications && curl -fLO "https://github.com/b0ld1k1919-cloud/blScreenRecorder/raw/main/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5/blScreen_1.0.0_amd64.AppImage" && chmod +x blScreen_1.0.0_amd64.AppImage && ./blScreen_1.0.0_amd64.AppImage
-```
-
-### Gentoo
-
-```bash
-sudo emerge --noreplace net-misc/curl media-video/ffmpeg media-libs/libpulse x11-apps/xwininfo sys-fs/fuse:0 && mkdir -p ~/Applications && cd ~/Applications && curl -fLO "https://github.com/b0ld1k1919-cloud/blScreenRecorder/raw/main/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5/blScreen_1.0.0_amd64.AppImage" && chmod +x blScreen_1.0.0_amd64.AppImage && ./blScreen_1.0.0_amd64.AppImage
-```
-
-### Solus
-
-```bash
-sudo eopkg install -y curl ffmpeg pulseaudio-utils xwininfo && mkdir -p ~/Applications && cd ~/Applications && curl -fLO "https://github.com/b0ld1k1919-cloud/blScreenRecorder/raw/main/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5/blScreen_1.0.0_amd64.AppImage" && chmod +x blScreen_1.0.0_amd64.AppImage && ./blScreen_1.0.0_amd64.AppImage
-```
-
-### NixOS
-
-```bash
-nix-shell -p curl appimage-run ffmpeg pulseaudio xorg.xwininfo --run 'mkdir -p ~/Applications && cd ~/Applications && curl -fLO "https://github.com/b0ld1k1919-cloud/blScreenRecorder/raw/main/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5/blScreen_1.0.0_amd64.AppImage" && appimage-run blScreen_1.0.0_amd64.AppImage'
-```
-
-### Bazzite, Silverblue и другие системы без обычной установки пакетов
-
-В системе уже должен быть FFmpeg.
+Остальные дистрибутивы. FFmpeg уже должен быть в системе.
 
 ```bash
 mkdir -p ~/Applications && cd ~/Applications && curl -fLO "https://github.com/b0ld1k1919-cloud/blScreenRecorder/raw/main/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5/blScreen_1.0.0_amd64.AppImage" && chmod +x blScreen_1.0.0_amd64.AppImage && ./blScreen_1.0.0_amd64.AppImage
 ```
 
-**Не подходят:** Debian 12, Ubuntu 22.04, Linux Mint 21 и старше (старая `glibc`), Alpine и другие системы на `musl`, компьютеры не на x86_64.
-
-- Установка проверялась не на всех системах: само приложение проверено только на Debian 13. Если команда выдала ошибку, напишите в [Issues](https://github.com/b0ld1k1919-cloud/blScreenRecorder/issues).
-- Приложение появляется в меню, раздел «Мультимедиа».
-- Если AppImage пишет про FUSE, добавьте параметр `--appimage-extract-and-run`.
-- В Fedora и RHEL пакет `ffmpeg-free` не умеет H.264 через `libx264`: подключите RPM Fusion или выберите WebM с VP9.
-- Файлы можно скачать и вручную из папки [готовое-приложение](готовое-приложение).
-
-Удалить в Debian и Ubuntu: `sudo apt remove bl-screen`. AppImage удаляется вместе с файлом `~/.local/share/applications/blscreen.desktop`.
+Нужна 64-битная система не старее Debian 13 или Ubuntu 24.04. Приложение проверено только на Debian 13.
 
 ## Ограничения
 
