@@ -139,3 +139,6 @@ button.surface .chev{transition:transform .28s var(--ease)}button.surface[aria-e
 /* во время записи окно не тратит процессор на анимации */
 body.recording *,body.recording *::before{transition:none!important;animation:none!important}
 .logo img{width:100%;height:100%;border-radius:7px;display:block}
+/* кнопки в окнах по центру (owner-musts п.24) */
+.dialog-body .row{justify-content:center;gap:8px}
+.dialog-body .row .btn{justify-content:center}
