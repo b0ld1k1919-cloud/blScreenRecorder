@@ -1,0 +1,1 @@
+{ "identifier": "default", "description": "Окна приложения", "windows": ["main", "area"], "permissions": ["core:default"] }

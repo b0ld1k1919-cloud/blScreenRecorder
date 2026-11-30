@@ -1,0 +1,7 @@
+[workspace]
+members = ["исходный_код/ядро_записи", "исходный_код/приложение"]
+resolver = "2"
+
+[profile.release]
+strip = true
+lto = true

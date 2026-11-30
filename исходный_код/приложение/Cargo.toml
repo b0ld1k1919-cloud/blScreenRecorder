@@ -1,0 +1,25 @@
+[package]
+name = "blscreenrecorder"
+version = "1.0.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+build = "build.rs"
+
+[[bin]]
+name = "blscreenrecorder"
+path = "код/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+blsr-core = { path = "../ядро_записи" }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libc = "0.2"
+base64 = "0.22"
+ashpd = { version = "0.14", default-features = false, features = ["tokio", "screencast"] }
+pipewire = "0.10"
