@@ -262,7 +262,7 @@ async function install() {
  installing = true; dialog('depsTitle', 'settings', hint('depsBusy'));
  try {
   await invoke('install_missing');
-  info = await invoke('system_info');
+  info = { ...info, ...(await invoke('system_info')) };
   closeDialog(); renderConfig(); sync(); refreshPreview();
   if (info.missing.length) depsDialog(); else toast('depsDone');
  } catch (e) { fail(e); }
@@ -355,7 +355,7 @@ document.addEventListener('contextmenu', e => { if (!e.target.closest('input,[da
 
 /* ---------- запуск ---------- */
 (async () => {
- info = await invoke('system_info');
+ info = { ...info, ...(await invoke('system_info')) };
  let data = {};
  try { data = JSON.parse(await invoke('load_state')) || {}; } catch { /* первый запуск */ }
  for (const key of Object.keys(S)) if (typeof data.settings?.[key] === typeof S[key]) S[key] = data.settings[key];

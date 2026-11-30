@@ -45,40 +45,46 @@
 
 ## Скачать и установить
 
-Все файлы лежат в папке [готовое-приложение](готовое-приложение). Выберите свой дистрибутив.
+Скопируйте одну строку для своей системы в терминал и введите пароль. Приложение, нужные программы и библиотеки скачаются и установятся сами.
 
-| Дистрибутив | Файл |
-|---|---|
-| Debian, Ubuntu, Mint, Pop!_OS | `blScreen_1.0.0_amd64.deb` |
-| Fedora, openSUSE | `blScreen-1.0.0-1.x86_64.rpm` |
-| Arch, Manjaro и остальные | `blScreen_1.0.0_amd64.AppImage` |
-
-Debian и Ubuntu (нужные программы установятся сами):
+### Debian / Ubuntu / Mint / Pop!_OS
 
 ```bash
-sudo apt install ./blScreen_1.0.0_amd64.deb
+sudo apt update && sudo apt install -y curl && cd /tmp && curl -fLO "https://github.com/b0ld1k1919-cloud/blScreenRecorder/raw/main/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5/blScreen_1.0.0_amd64.deb" && sudo apt install -y ./blScreen_1.0.0_amd64.deb
 ```
 
-Fedora:
+### Fedora
 
 ```bash
-sudo dnf install ./blScreen-1.0.0-1.x86_64.rpm
+sudo dnf install -y webkit2gtk4.1 gtk3 pipewire-libs ffmpeg-free pulseaudio-utils xwininfo "https://github.com/b0ld1k1919-cloud/blScreenRecorder/raw/main/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5/blScreen-1.0.0-1.x86_64.rpm"
 ```
 
-AppImage без установки:
+### openSUSE
 
 ```bash
-chmod +x blScreen_1.0.0_amd64.AppImage
+sudo zypper install -y curl ffmpeg pulseaudio-utils xwininfo libwebkit2gtk-4_1-0 libpipewire-0_3-0 && cd /tmp && curl -fLO "https://github.com/b0ld1k1919-cloud/blScreenRecorder/raw/main/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5/blScreen-1.0.0-1.x86_64.rpm" && sudo zypper install -y --allow-unsigned-rpm ./blScreen-1.0.0-1.x86_64.rpm
 ```
+
+### Arch / Manjaro / EndeavourOS
 
 ```bash
-./blScreen_1.0.0_amd64.AppImage
+sudo pacman -Syu --needed --noconfirm curl ffmpeg libpulse libpipewire xorg-xwininfo fuse2 && mkdir -p ~/Applications && cd ~/Applications && curl -fLO "https://github.com/b0ld1k1919-cloud/blScreenRecorder/raw/main/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5/blScreen_1.0.0_amd64.AppImage" && chmod +x blScreen_1.0.0_amd64.AppImage && ./blScreen_1.0.0_amd64.AppImage
 ```
 
-- Нужен 64-битный компьютер (x86_64) и свежая система: пакеты собраны на Debian 13, на старых они могут не запуститься.
+### Другие дистрибутивы (AppImage)
+
+```bash
+mkdir -p ~/Applications && cd ~/Applications && curl -fLO "https://github.com/b0ld1k1919-cloud/blScreenRecorder/raw/main/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5/blScreen_1.0.0_amd64.AppImage" && chmod +x blScreen_1.0.0_amd64.AppImage && ./blScreen_1.0.0_amd64.AppImage
+```
+
+Файлы можно взять и вручную из папки [готовое-приложение](готовое-приложение).
+
+- Нужен 64-битный компьютер (x86_64) и свежая система: пакеты собраны на Debian 13, на старых (например Ubuntu 22.04) они не запустятся.
+- Команды для установки проверены не на всех системах: сама сборка проверялась только на Debian 13.
+- Пакет `.rpm` не подписан, поэтому в openSUSE команда разрешает установку этого неподписанного файла.
+- Для других дистрибутивов поставьте `ffmpeg`, `pactl` и `xwininfo` своим менеджером пакетов. При запуске приложение само предложит это сделать, если знает ваш менеджер.
 - Если AppImage пишет про FUSE, добавьте параметр `--appimage-extract-and-run`.
-- Пакеты `.deb` и `.rpm` пока не проверены установкой.
-- В Fedora обычный FFmpeg не содержит кодировщик H.264 (`libx264`): подключите RPM Fusion или выберите VP9.
+- В Fedora `ffmpeg-free` не содержит кодировщик H.264 (`libx264`): подключите RPM Fusion или выберите WebM с VP9.
 - Приложение появляется в меню, раздел «Мультимедиа».
 - Язык интерфейса при первом запуске берётся из системы, переключается в шапке.
 
